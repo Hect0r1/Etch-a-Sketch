@@ -1,9 +1,18 @@
+function getRandomIntInclusive(min, max) {
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled); // The maximum is inclusive and the minimum is inclusive
+}
+
 const promptButton = document.getElementById("promptButton");
 
 promptButton.addEventListener("click", promptGridSize);
 
 function activateHoverEffect(eventObject) {
-    eventObject.target.style.backgroundColor = "white";
+    let red = getRandomIntInclusive(0, 255);
+    let green = getRandomIntInclusive(0, 255);
+    let blue = getRandomIntInclusive(0, 255);
+    eventObject.target.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
 }
 
 function createGrid(semiTotalSquares) {
@@ -16,13 +25,14 @@ function createGrid(semiTotalSquares) {
     for (i = 0; i < totalAmountOfSquares; i++) {
         let gridElement = document.createElement("div");
         gridElement.addEventListener("mouseenter", activateHoverEffect);
-        gridElement.style.borderColor = "blue";
+        gridElement.style.borderColor = "rgb(185, 180, 180)";
         gridElement.style.borderStyle = "solid";
-        gridElement.style.borderWidth = "2px";
+        gridElement.style.borderWidth = "0.5px";
         gridElement.style.width = `${squareSize}px`;
         gridElement.style.height = `${squareSize}px`;
         gridElement.style.boxSizing = "border-box";
         gridContainer.appendChild(gridElement);
+        console.log(window.getComputedStyle(gridElement).backgroundColor);
     }
 }
 
